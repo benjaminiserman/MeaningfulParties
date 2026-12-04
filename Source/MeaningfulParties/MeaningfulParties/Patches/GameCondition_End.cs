@@ -26,11 +26,11 @@ namespace MeaningfulParties.Patches
             nameof(PartyCauseDefOf.VEE_PsychicRain),
         };
 
-        public static void Postfix(GameCondition __instance)
+        public static void Postfix(GameCondition __instance, GameConditionManager ___gameConditionManager)
         {
             if (_gameConditions.Contains(__instance.def.defName))
             {
-                PartyCauseDef.Named(__instance.def.defName).Push();
+                PartyCauseDef.Named(__instance.def.defName).PushOnMap(___gameConditionManager?.ownerMap);
             }
         }
     }

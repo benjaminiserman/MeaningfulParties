@@ -22,7 +22,11 @@ namespace MeaningfulParties.Patches
             }
 
             var partyCauseTracker = Find.World.GetComponent<PartyCauseTracker>();
-            var partyCause = partyCauseTracker.PullPartyCause();
+            var partyCause = partyCauseTracker.PullPartyCause(organizer.Map);
+            if (partyCause == null)
+            {
+                return true;
+            }
 
             Find.LetterStack.ReceiveLetter(
                 (TaggedString)__instance.def.letterTitle,

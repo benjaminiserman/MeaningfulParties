@@ -10,10 +10,12 @@ namespace MeaningfulParties
         public int weight;
         public int daysLength;
 
-        public void Push(PartyCauseTracker tracker = null)
+        public void Push(PartyCauseTracker tracker = null) => PushOnMap(null, tracker);
+
+        public void PushOnMap(Map map, PartyCauseTracker tracker = null)
         {
             var foundTracker = tracker ?? Find.World.GetComponent<PartyCauseTracker>();
-            foundTracker.PushPartyCause(new PartyCause(GenDate.DaysPassed, this));
+            foundTracker.PushPartyCause(new PartyCause(GenDate.DaysPassed, this) { OriginMap = map });
         }
 
         public void Push(params object[] targets)
@@ -26,6 +28,7 @@ namespace MeaningfulParties
             {
                 Target = target1,
                 Target2 = target2,
+                OriginMap = (target1 as Thing)?.MapHeld ?? (target2 as Thing)?.MapHeld,
             });
         }
 
