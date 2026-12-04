@@ -20,7 +20,7 @@ namespace MeaningfulParties
                 File.WriteAllText(VersionDir, CurrentVersion);
             }
 
-            new Harmony("winggar.meaningfulparties").PatchAll();
+            new Harmony("winggar.meaningfulparties").PatchAll(typeof(MeaningfulPartiesMod).Assembly);
         }
     }
 }
