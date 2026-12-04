@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using MeaningfulParties.PartyCauses;
 using RimWorld;
+using Verse;
 
 namespace MeaningfulParties.Patches
 {
@@ -23,7 +24,7 @@ namespace MeaningfulParties.Patches
             nameof(PartyCauseDefOf.ManhunterPack)
         };
 
-        static void Postfix(IncidentWorker __instance, ref bool __result)
+        static void Postfix(IncidentWorker __instance, IncidentParms parms, ref bool __result)
         {
             if (__result == false)
             {
@@ -32,7 +33,7 @@ namespace MeaningfulParties.Patches
 
             if (_incidents.Contains(__instance.def.defName))
             {
-                PartyCauseDef.Named(__instance.def.defName).Push();
+                PartyCauseDef.Named(__instance.def.defName).PushOnMap(parms?.target as Map);
             }
         }
     }

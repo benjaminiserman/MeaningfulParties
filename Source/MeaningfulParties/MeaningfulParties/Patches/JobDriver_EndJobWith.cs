@@ -31,8 +31,7 @@ namespace MeaningfulParties.Patches
             nameof(PartyCauseDefOf.ActivateArchonexusCore),
             nameof(PartyCauseDefOf.SlaveEmancipation),
             nameof(PartyCauseDefOf.ReleasePrisoner),
-            nameof(PartyCauseDefOf.Lessontaking),
-            nameof(PartyCauseDefOf.Resurrect)
+            nameof(PartyCauseDefOf.Lessontaking)
         };
 
         private static object[] GetArgsForJob(string jobDefName, JobDriver jobDriver)
@@ -62,6 +61,28 @@ namespace MeaningfulParties.Patches
 
             var args = GetArgsForJob(defName, __instance);
             PartyCauseDef.Named(defName).Push(targets: args);
+        }
+    }
+
+    [HarmonyPatch(typeof(JobDriver_Resurrect), "Resurrect")]
+    public static class JobDriver_Resurrect_Resurrect
+    {
+        public static void Prefix(JobDriver_Resurrect __instance, out Pawn __state)
+        {
+            // The corpse loses its inner pawn when resurrection succeeds.
+            __state = (__instance.job?.targetA.Thing as Corpse)?.InnerPawn;
+            if (__state?.Dead != true)
+            {
+                __state = null;
+            }
+        }
+
+        public static void Postfix(Pawn __state)
+        {
+            if (__state != null && !__state.Dead)
+            {
+                PartyCauseDefOf.Resurrect.Push(__state);
+            }
         }
     }
 }

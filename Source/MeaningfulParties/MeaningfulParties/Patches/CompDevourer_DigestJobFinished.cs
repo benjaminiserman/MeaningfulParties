@@ -9,9 +9,10 @@ namespace MeaningfulParties.Patches
     {
         public static void Prefix(CompDevourer __instance, int ___ticksDigesting, int ___ticksToDigestFully)
         {
-            if (___ticksDigesting >= ___ticksToDigestFully && __instance.DigestingPawn.IsColonist)
+            var digestingPawn = __instance.DigestingPawn;
+            if (___ticksDigesting >= ___ticksToDigestFully && digestingPawn?.IsColonist == true)
             {
-                PartyCauseDefOf.DevourerDigest.Push(__instance.DigestingPawn);
+                PartyCauseDefOf.DevourerDigest.Push(digestingPawn);
             }
         }
     }

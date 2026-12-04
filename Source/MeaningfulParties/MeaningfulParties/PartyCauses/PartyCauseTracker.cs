@@ -21,16 +21,22 @@ namespace MeaningfulParties.PartyCauses
             }
         }
 
-        public PartyCause PullPartyCause()
+        public PartyCause PullPartyCause(Map map)
         {
             _partyCauses.RemoveWhere(cause =>
                 cause.Def.daysLength > 0 && GenDate.DaysPassed - cause.Day > cause.Def.daysLength);
 
-            var totalWeight = _partyCauses.Sum(cause => cause.Def.weight);
+            var eligible = _partyCauses.Where(cause => cause.OriginMap == null || cause.OriginMap == map).ToList();
+            var totalWeight = eligible.Sum(cause => cause.Def.weight);
+            if (totalWeight <= 0)
+            {
+                return null;
+            }
+
             var pickNum = Random.Next(totalWeight);
             var runningWeight = 0;
             PartyCause partyCause = null;
-            foreach (var cause in _partyCauses)
+            foreach (var cause in eligible)
             {
                 if (pickNum < cause.Def.weight + runningWeight)
                 {

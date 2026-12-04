@@ -52,7 +52,7 @@ namespace MeaningfulParties.Patches
 
                 if (pawn != null)
                 {
-                    if (pawn.IsAnimal && !pawn.Name.ToStringShort.Any(char.IsDigit))
+                    if (pawn.IsAnimal && pawn.Name != null && !pawn.Name.ToStringShort.Any(char.IsDigit))
                     {
                         PartyCauseDefOf.GaveBirthAnimal.Push(targets: args);
                     }
